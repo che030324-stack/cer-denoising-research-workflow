@@ -10,6 +10,31 @@ AI기반연구지식관리 PBL 텀프로젝트 · 최하은 (경상국립대학�
 
 ---
 
+## 바로 실행해 보기 (설치 없이, Google Colab)
+
+GitHub에서는 노트북을 볼 수만 있고 실행은 안 됩니다. 아래 **Open in Colab** 버튼을 누르면 브라우저에서 바로 실행할 수 있습니다 (구글 로그인 필요, 파이썬 설치 불필요).
+
+1. 버튼 클릭 → Colab에서 노트북이 열림
+2. 메뉴 **런타임 → 모두 실행** (경고가 뜨면 "무시하고 계속")
+3. 맨 위 칸이 bm3d를 자동 설치하고, 1~4분 뒤 맨 아래에 결과 그래프가 나옵니다
+
+| 노트북 | 내용 | 실행 |
+|---|---|---|
+| B1 | 합성 컨택홀 + BM3D 기준선 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B1_%ED%95%A9%EC%84%B1%EC%BB%A8%ED%83%9D%ED%99%80_BM3D%EA%B8%B0%EC%A4%80%EC%84%A0.ipynb) |
+| B2 | 자기지도 디노이징 vs BM3D | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B2_%EC%9E%90%EA%B8%B0%EC%A7%80%EB%8F%84%EB%94%94%EB%85%B8%EC%9D%B4%EC%A7%95_vs_BM3D.ipynb) |
+| B4 | 에지 기준 파라미터 선택 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B4_%EC%97%90%EC%A7%80%EA%B8%B0%EC%A4%80_%ED%8C%8C%EB%9D%BC%EB%AF%B8%ED%84%B0%EC%84%A0%ED%83%9D.ipynb) |
+| B5 | 주사 방향 상관 노이즈 (추천: 1분 내외) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B5_%EC%A3%BC%EC%82%AC%EB%B0%A9%ED%96%A5%EC%83%81%EA%B4%80%EB%85%B8%EC%9D%B4%EC%A6%88.ipynb) |
+| B6 | 실제형 거칠기 재검증 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B6_%EC%8B%A4%EC%A0%9C%ED%98%95%EA%B1%B0%EC%B9%A0%EA%B8%B0_%EC%9E%AC%EA%B2%80%EC%A6%9D.ipynb) |
+| B7 | unbiased CER | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B7_unbiased_CER.ipynb) |
+| B8 | 전달함수 보정 CER | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B8_%EC%A0%84%EB%8B%AC%ED%95%A8%EC%88%98_%EB%B3%B4%EC%A0%95_CER.ipynb) |
+| B9 | 2프레임 상관 노이즈 + 색잡음 BM3D | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B9_2%ED%94%84%EB%A0%88%EC%9E%84_%EC%83%81%EA%B4%80%EB%85%B8%EC%9D%B4%EC%A6%88_%EA%B0%95%ED%95%9C%EB%94%94%EB%85%B8%EC%9D%B4%EC%A0%80.ipynb) |
+| B10 | 픽셀 크기 영향 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B10_%ED%94%BD%EC%85%80%ED%81%AC%EA%B8%B0_%EC%98%81%ED%96%A5.ipynb) |
+| B11 | 통합 파이프라인 블라인드 검증 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/che030324-stack/cer-denoising-research-workflow/blob/main/notebooks/B11_%ED%86%B5%ED%95%A9%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8_%EA%B2%80%EC%A6%9D.ipynb) |
+
+실행해 보셨다면 [Issues](https://github.com/che030324-stack/cer-denoising-research-workflow/issues)에 실행 환경과 결과를 남겨 주세요.
+
+---
+
 ## 주요 결과
 
 합성 컨택홀(정답 CER 3σ = 4.5 px)로 디노이징 방법을 비교한 결과입니다. 모든 그림은 notebooks/ 의 노트북을 실행하면 다시 만들어집니다.
