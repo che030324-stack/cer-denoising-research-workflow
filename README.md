@@ -1,2 +1,137 @@
-# cer-denoising-research-workflow
-CER denoising research knowledge workflow (AI기반연구지식관리 PBL) - literature loop + reproduction notebooks on synthetic contact-hole SEM images
+# CER 디노이징 연구지식 워크플로우 · 재현 가이드
+
+AI기반연구지식관리 PBL 텀프로젝트 · 최하은 (경상국립대학교 기계항공우주공학부)
+
+논문 검색에서 실험 재현까지를 두 개의 루프로 잇는 워크플로우입니다.
+아래 순서대로 설정하면 같은 루프를 처음부터 다시 돌릴 수 있습니다. 설치는 30분 정도 걸립니다.
+
+- **루프 A (문헌)**: 연구 질문 → Semantic Scholar · OpenAlex 검색 → Zotero 저장 → NotebookLM 교차 질의 → Obsidian 문헌 노트
+- **루프 B (구현)**: 기법 1개 → Hugging Face 탐색 → Jupyter 노트북 재현 → 실험 세션 노트 · 실험 위키 → 다음 질문
+
+---
+
+## 1. 준비물
+
+| 구분 | 항목 |
+|---|---|
+| 허브 | Claude 데스크톱 앱 (MCP 서버 연결) |
+| 문헌 | Zotero 7 (앱 실행 상태 유지), Google 계정 (NotebookLM) |
+| 노트 | Obsidian + Local REST API 플러그인 |
+| 실험 | Python 3.10 이상, Jupyter |
+| 선택 | Hugging Face 계정 (Claude 커넥터로 연결) |
+
+## 2. 도구 연결
+
+| 단계 | 도구 | 연결 방식 | 확인 방법 |
+|---|---|---|---|
+| ① 검색 | Semantic Scholar | MCP 서버 (mcpsemanticscholar) | 논문 검색 1건 |
+| ① 검색 | OpenAlex | MCP 서버 (openalex-mcp-server) | 연도별 추세 조회 |
+| ② 저장 | Zotero | MCP 서버 (zotero) | 컬렉션 목록 조회 |
+| ③ 이해 | NotebookLM | MCP 서버 (notebooklm-mcp) | 노트북 목록 조회 |
+| ④ 구현 탐색 | Hugging Face | Claude 커넥터 | 계정 확인 (whoami) |
+| ⑤ 재현 | Jupyter | 로컬 실행 (nbconvert) | 노트북 1개 실행 |
+| ⑥ 구조화 | Obsidian | MCP 서버 (mcp-obsidian) | 볼트 파일 목록 조회 |
+
+MCP 서버는 Claude 데스크톱 설정 파일(claude_desktop_config.json)의 mcpServers 항목에 등록합니다.
+구조는 아래와 같고, 실제 명령과 인자는 각 서버의 설치 안내를 따릅니다.
+
+```json
+{
+  "mcpServers": {
+    "zotero":        { "command": "...", "args": ["..."], "env": { "ZOTERO_API_KEY": "********" } },
+    "mcp-obsidian":  { "command": "...", "args": ["..."], "env": { "OBSIDIAN_API_KEY": "********" } },
+    "notebooklm-mcp":{ "command": "...", "args": ["..."] }
+  }
+}
+```
+
+> **보안**: API 키 · 토큰 · 쿠키는 이 문서와 제출 캡처에서 모두 가립니다. 설정 파일은 원본 그대로 공유하지 않습니다.
+
+## 3. 실험 환경
+
+```bash
+pip install jupyter numpy scipy scikit-image matplotlib bm3d
+```
+
+검증한 버전: Python 3.10.12, numpy 2.2.6, scipy 1.15.3, scikit-image 0.25.2, matplotlib 3.10.9, bm3d 4.0.3
+
+노트북 실행 (결과 CSV · PNG가 같은 폴더에 생성됨):
+
+```bash
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace B1_합성컨택홀_BM3D기준선.ipynb
+```
+
+| 노트북 | 내용 |
+|---|---|
+| B1 | 합성 컨택홀 + BM3D 기준선, 노이즈의 CER 편향 확인 |
+| B2 | 자기지도 디노이징 vs BM3D |
+| B4 | Noise2Self 재현 · 에지 기준 파라미터 선택 |
+| B5 | 주사 방향 상관 노이즈에서 자기지도 실패 |
+| B6 | 실제형 거칠기(α = 0.5) 재검증 |
+| B7 | unbiased CER 추정 |
+| B8 | 전달함수 보정 CER |
+| B9 | 배경 ACF 기반 색잡음 PSD + BM3D |
+| B10 | 픽셀 크기 영향 |
+| B11 | 통합 파이프라인 블라인드 검증 (30장) |
+| B12 | 실제 SEM 이미지 적용 (연구실 데이터라 이 저장소에서는 제외) |
+
+B1 ~ B11은 합성 이미지를 코드 안에서 생성하므로 별도 데이터 없이 실행됩니다. B12는 연구실 SEM 이미지를 사용해 이 저장소에서는 제외했습니다. (B3는 번호만 비어 있습니다.)
+
+## 4. Obsidian 노트 구조
+
+```
+2. CER_Denoising/
+  1주차 루프A/  2주차 루프A/  3주차 루프A/   ← 문헌 노트 Q01–Q20
+Experiments/CER_Denoising/                    ← 실험 세션 노트 (날짜_번호)
+experiment-wiki/
+  by-project/CER_Denoising.md                 ← 프로젝트 요약
+  index.md · log.md                           ← 스킬이 자동 갱신
+```
+
+공통 속성(Properties):
+
+| 노트 | 속성 |
+|---|---|
+| 문헌 노트 | date · loop · run · tags · zotero_collection · notebooklm |
+| 실험 세션 | date · project · tags |
+
+Zotero는 `CER Denoising/n주차 루프A` 컬렉션에 저장하고 질문 번호를 태그로 붙입니다.
+
+## 5. 실행
+
+**루프 A** · Claude에 연구 질문 1개를 주고 다음을 요청합니다.
+
+1. Semantic Scholar + OpenAlex로 검색해 관련 논문 선별
+2. Zotero 해당 주차 컬렉션에 추가 (태그: 질문 번호)
+3. NotebookLM에 출처 추가 후 교차 질의, 답변을 노트로 저장
+4. Obsidian에 문헌 노트 작성 (속성 포함), 다음 질문 제안
+
+**루프 B** · 기법 1개 또는 직전 실험의 새 질문을 주고 다음을 요청합니다.
+
+1. Hugging Face에서 관련 모델 · 데이터셋 탐색
+2. Jupyter 노트북 작성 · 실행, 결과 CSV · 그림 저장
+3. Experiments/에 세션 노트 작성
+4. experiment-wiki 스킬로 위키 업데이트 (`위키 업데이트`라고 요청)
+
+루프 1회가 끝날 때마다 주간 사용 일지에 한 줄과 캡처 1장을 남깁니다.
+
+## 6. 자주 생긴 오류
+
+| 증상 | 대응 |
+|---|---|
+| NotebookLM 권한 오류 · 인증 만료 | refresh_auth로 재인증 후 같은 질의 재실행 |
+| Zotero 쓰기 실패 (Zotero is not running) | Zotero 앱 실행 후 재시도, 컬렉션 항목 수로 반영 확인 |
+| Obsidian 연결 거부 | 앱 실행 + Local REST API 플러그인 활성화 확인 |
+| Semantic Scholar 초록 누락 | OpenAlex로 교차 검색 |
+| NotebookLM 답변에 근거 없는 수치 | 원문 대조 후 노트에 근거 미확인으로 표시 |
+| 노트북 실행 중 NaN (B9) | 배경 마스크 평활 · 최대 영역 대체 · 백색잡음 fallback |
+| 실행 시간 초과 (B10) | NL-means 대신 BM3D, 조건당 이미지 수 축소 |
+| 실제 SEM 윤곽 검출 실패 (B12) | 평균 반경 프로파일 확인 → 50% 임계, 탐색 범위 0.95–1.6R |
+
+## 7. 한계
+
+- 논문 → 첫 실행 시간의 기준선을 측정하지 못해 단축률은 주장하지 않습니다.
+- 계획했던 U-Net 기반 Noise2Void는 워크플로우 안에서 실행하지 못했습니다.
+- 실제 SEM의 CER 값은 아직 윤곽 오차에 오염되어 있습니다 (B12).
+- NotebookLM 답변은 반드시 원문과 대조해야 합니다.
